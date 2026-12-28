@@ -1,5 +1,16 @@
 # Weryfikacja oprogramowania i zakres
 
+## Wydanie 1.0.3
+
+Lokalnie zaliczono **166 testów**, w tym 12 nowych przypadków eksportu widoku.
+Sprawdzono rzeczywiste pliki PNG, dokładne granice ppm i intensywności
+(również zakresy wyłącznie dodatnie lub ujemne), odwrócone granice,
+przycinanie ROI, aktywną zakładkę i zapamiętanie widoku przed oknem zapisu.
+Potwierdzono komplet punktów CSV i pełny zakres domyślnego eksportu zestawów.
+Projekt, wyniki i tablice widma pozostały identyczne. PNG pełnego i powiększonego
+widoku sprawdzono wizualnie na danych syntetycznych. Dwa testy prywatnego arkusza
+są opcjonalne na GitHubie.
+
 ## Wydanie 1.0.2
 
 Lokalny zestaw: **154 testy zaliczone**, w tym 21 przypadków nowej diagnostyki.

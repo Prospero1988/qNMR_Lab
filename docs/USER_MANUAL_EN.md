@@ -356,6 +356,14 @@ Optional **Relink original source** accepts only a matching SHA256 file.
 the report, tables, numerical integrals, spectrum PNGs and JSON traceability.
 The spectrum's **Export spectrum** button offers PNG or all processed spectral
 values as CSV. Structure PNG/SVG export is in its viewer.
+Since 1.0.3, **PNG preserves the active tab's visible view**: ppm limits and both
+intensity-axis limits, including after panning. Zoom with **Z**, adjust vertical
+scale with the wheel and optionally pan with **P**, then choose **Export spectrum
+→ PNG**. The view is captured when export starts; ROI labels are clipped to that
+area. To export the whole spectrum, first use **F — Full spectrum**. PNG retains
+the existing printable white layout and descending ppm axis. CSV still contains
+all processed points, and spectrum images in complete report bundles use the
+full spectrum.
 
 Reports label historical/stale results and provisional summaries. Analyst names
 come from the project only; no signatures, approvals, accreditation, relaxation

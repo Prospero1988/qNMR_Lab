@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.3 — 2026-12-28
+
+- Fixed Export spectrum → PNG to preserve the active tab's visible ppm range
+  and intensity limits, including zoom, vertical scaling and panning.
+- Capture the view when export starts; clip ROI annotations to that area and
+  retain the existing printable layout and descending chemical-shift axis.
+- Full-spectrum exports in report bundles and complete numerical CSV exports
+  remain available. No processing, integration or assay calculations changed.
+- Added viewport, tab-selection, clipping, axis-validation and read-only regression
+  coverage; documented the workflow in Polish and English.
+
 ## 1.0.2 — 2026-11-26
 
 - Expanded the editable Word equation with normalized-integral fractions and

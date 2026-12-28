@@ -605,11 +605,12 @@ class SpectrumWorkspace(W.QWidget):
     def phase_applied(self,changes):
         o=self.processing_options();o.update(changes);self.submit_processing(options=o)
     def export_spectrum(self):
+        view_range=deepcopy(self.view.viewRange())
         path,kind=W.QFileDialog.getSaveFileName(self,tr('Export spectrum'),self.m.id+'.png',tr('PNG (*.png);;Spectrum values (*.csv)'))
         if path:
             try:
                 if '*.csv' in kind:export_spectrum_csv(self.m,Path(path).with_suffix('.csv'))
-                else:spectrum_png(self.m,Path(path).with_suffix('.png'))
+                else:spectrum_png(self.m,Path(path).with_suffix('.png'),view_range=view_range)
             except Exception as exc:error(self,exc)
     def roi_table_menu(self,pos):
         menu=W.QMenu(self)

@@ -1,5 +1,14 @@
 # Podręcznik dewelopera (PL)
 
+## Eksport widoku PNG w 1.0.3
+
+`SpectrumWorkspace.export_spectrum` kopiuje `ViewBox.viewRange()` przed oknem
+zapisu i przekazuje go do `spectrum_png(..., view_range=...)`. Dwie pary granic
+to ppm i intensywność. Renderer ustawia dokładne limity osi po dodaniu krzywych
+i ROI, z malejącą osią ppm; etykiety są przycinane do obszaru osi. Bez argumentu
+funkcja nadal rysuje pełne widmo, co wykorzystują zestawy raportów. CSV zachowuje
+wszystkie punkty. Zakresy widoku nie trafiają do danych ilościowych ani odcisku.
+
 ## Warstwa raportów DOCX
 
 `report_data.py` odczytuje zapisany model, `report_format.py` formatuje liczby

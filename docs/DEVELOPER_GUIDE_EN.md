@@ -1,5 +1,14 @@
 # Developer guide
 
+## PNG viewport export in 1.0.3
+
+`SpectrumWorkspace.export_spectrum` snapshots `ViewBox.viewRange()` before the
+save dialog and passes it to `spectrum_png(..., view_range=...)`. The two bound
+pairs are ppm and intensity. The renderer sets exact limits after adding curves
+and ROIs, with descending ppm and clipped annotations. Omitting the argument
+retains full-spectrum rendering for bundles. CSV retains all processed points.
+View limits do not enter quantitative data or fingerprints.
+
 ## DOCX reporting layer
 
 `report_data.py` reads stored model data; `report_format.py` formats scientific

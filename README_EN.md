@@ -1,11 +1,12 @@
-# qNMR Lab 1.0.2
+# qNMR Lab 1.0.3
 
-Current release **1.0.2** includes the redesigned scientific report generator
-and optional extended technical profile. The deployment package, repository
+Current release **1.0.3** exports PNG using the current ppm zoom and intensity
+limits. It also includes the scientific report generator and optional extended
+technical profile. The deployment package, repository
 source and application version match. Run **Start_qNMR_Lab.bat** to start.
 See [Scientific reports](docs/REPORTS_EN.md).
 
-[Polski](README.md) · [Download current release 1.0.2](https://github.com/Prospero1988/qNMR_Lab/releases/latest) · [MIT](LICENSE)
+[Polski](README.md) · [Download current release 1.0.3](https://github.com/Prospero1988/qNMR_Lab/releases/latest) · [MIT](LICENSE)
 
 A Windows desktop application for quantitative proton NMR with an internal
 standard: process a JEOL FID, integrate signals, calculate substance results,
@@ -16,7 +17,7 @@ the **PL → ENG** button switches the interface and report language to English.
 
 ## Get started
 
-Download `qNMR_Lab_1.0.2_PL_EN_deployment.rar` from [current release 1.0.2](https://github.com/Prospero1988/qNMR_Lab/releases/latest),
+Download `qNMR_Lab_1.0.3_PL_EN_deployment.rar` from [current release 1.0.3](https://github.com/Prospero1988/qNMR_Lab/releases/latest),
 extract the complete folder and run **Start_qNMR_Lab.bat**.
 Requires **Windows x64, CPython 3.12 x64 and Internet on the first run**.
 The launcher creates a local environment with pinned dependencies and reuses it
@@ -40,7 +41,8 @@ cd qNMR_Lab
   reference-material records.
 - Copy processing from the preparation's first acquisition; manage and delete
   substances, preparations, acquisitions and reference materials.
-- Spectrum color/width/grid preferences, PNG and CSV spectrum export.
+- Spectrum color/width/grid preferences, PNG export of the visible ppm/intensity
+  view and complete spectral data as CSV.
 - **DOCX, XLSX, CSV** reports and complete bundles with traceability.
   Scientific A4 DOCX reports include readable tables, structures and figures;
   the optional technical profile adds detailed diagnostics.

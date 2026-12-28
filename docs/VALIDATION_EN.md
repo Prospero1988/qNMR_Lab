@@ -1,5 +1,15 @@
 # Software verification and scope
 
+## Release 1.0.3
+
+The local suite passed **166 tests**, including 12 new viewport-export cases.
+Checks cover real PNG files, exact ppm/intensity limits (including entirely
+positive or negative intensity ranges), reversed bounds, ROI clipping, active-tab
+selection and capturing the view before the save dialog. Complete CSV points
+and default full-spectrum bundle rendering were retained. Project data, results
+and spectral arrays were identical. Full and zoomed PNGs were visually inspected
+on synthetic data. Two private-workbook checks are optional on GitHub.
+
 ## Release 1.0.2
 
 The local suite passed **154 tests**, including 21 resonance-diagnostic cases.

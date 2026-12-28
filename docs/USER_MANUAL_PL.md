@@ -379,6 +379,14 @@ Opcjonalne ponowne wskazanie źródła wymaga zgodnej sumy SHA256.
 **Eksportuj raport** udostępnia DOCX, XLSX, CSV i komplet plików. Komplet zawiera
 raport, tabele, całki, obrazy widm PNG i JSON identyfikowalności. **Eksportuj
 widmo** pozwala zapisać PNG lub wszystkie przetworzone punkty widma w CSV.
+Od wersji 1.0.3 **PNG zachowuje aktualny widok aktywnej zakładki**: zakres ppm
+i oba końce osi intensywności, również po przesunięciu widma. Powiększ fragment
+narzędziem **Z**, ustaw wysokość widma rolką i ewentualnie przesuń widok przez
+**P**, następnie wybierz **Eksportuj widmo → PNG**. Zakres jest zapamiętywany
+w chwili wywołania eksportu. Etykiety ROI są przycinane do widocznego obszaru.
+Aby zapisać całe widmo, najpierw użyj **F — Całe widmo**. Plik PNG zachowuje
+dotychczasowy jasny układ do druku i malejącą oś ppm. CSV nadal zawiera wszystkie
+punkty, a obrazy widm w kompletnym zestawie raportów obejmują pełne widmo.
 PNG/SVG struktur eksportuje się z przeglądarki struktury.
 
 Raport ma język bieżącego interfejsu, przy zachowaniu oryginalnych danych

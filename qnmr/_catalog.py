@@ -1,5 +1,6 @@
 """Reviewed presentation catalog. Stable machine keys are never localized in storage."""
 PL={
+    'Spectrum view limits must contain finite, distinct ppm and intensity bounds.':'Granice widoku widma muszą zawierać skończone, różne wartości ppm i intensywności.',
     '¹H count':'Liczba ¹H',
     'Resonance correspondence':'Odpowiedniki rezonansów',
     'Resonance correspondence…':'Odpowiedniki rezonansów…',

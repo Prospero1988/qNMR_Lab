@@ -70,22 +70,37 @@ def export_spectrum_csv(measurement,path):
         writer=csv.writer(f);writer.writerow(['ppm','corrected_real','corrected_imaginary','phased_real_before_baseline','fitted_baseline'])
         writer.writerows(zip(x,spectrum.real,spectrum.imag,measurement.arrays['phased'][0].real,measurement.arrays['baseline'][0]))
 
-def spectrum_png(measurement,path=None):
+def spectrum_png(measurement,path=None,*,view_range=None):
+    """Render a white-background spectrum, optionally using exact visible axes.
+
+    The GUI supplies ViewBox.viewRange(): ascending [ppm limits, intensity limits].
+    Programmatic/bundle exports without view_range retain the full-spectrum view.
+    """
     from matplotlib.figure import Figure
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     if 'spectrum' not in measurement.arrays:return None
+    limits=None
+    if view_range is not None:
+        limits=np.asarray(view_range,dtype=float)
+        if limits.shape!=(2,2) or not np.isfinite(limits).all() or np.any(limits[:,0]==limits[:,1]):
+            raise ValueError(tr('Spectrum view limits must contain finite, distinct ppm and intensity bounds.'))
+        limits=np.sort(limits,axis=1)
     fig=Figure(figsize=(10,3.8),layout='constrained');FigureCanvasAgg(fig);ax=fig.add_subplot()
     x=measurement.arrays['ppm'];y=measurement.arrays['spectrum'][0].real
     ax.plot(x,y,lw=.65,color='#163e62');ax.axhline(0,color='#64748b',lw=.6)
     for r in measurement.rois:
+        if limits is not None and (r.high<limits[0,0] or r.low>limits[0,1]):continue
         color='#059669' if r.role=='standard' else '#2563eb'
         ax.axvspan(r.low,r.high,color=color,alpha=.15 if r.accepted else .05)
         value=measurement.relative_integral(r) if measurement.integration_reference_id else r.area
         label=measurement.roi_label(r)+' / '+r.signal+(f' = {value:.2f}' if value is not None else '')
         ax.text((r.low+r.high)/2,.97,label,transform=ax.get_xaxis_transform(),rotation=90,
-            va='top',ha='center',fontsize=7,color=color)
+            va='top',ha='center',fontsize=7,color=color,clip_on=limits is not None)
     ax.invert_xaxis();ax.set_xlabel(tr('Chemical shift (ppm)'));ax.set_ylabel(tr('Signed real intensity (a.u.)'))
     ax.set_title(measurement.name,fontsize=10)
+    if limits is not None:
+        ax.set_xlim(limits[0,1],limits[0,0])
+        ax.set_ylim(limits[1,0],limits[1,1])
     buf=BytesIO();fig.savefig(buf,format='png',dpi=180)
     if path:Path(path).write_bytes(buf.getvalue())
     return buf.getvalue()
